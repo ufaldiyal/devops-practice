@@ -10,8 +10,14 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v3
 
-      - name: Build Step
-        run: echo "Building Project..."
+      - name: Check File Exists
+        run: |
+          if [ -f index.html ]; then
+            echo "index.html found ✅"
+          else
+            echo "index.html NOT found ❌"
+            exit 1
+          fi
 
-      - name: Test Step
-        run: echo "Test Passed"
+      - name: Read File Content
+        run: cat index.html
